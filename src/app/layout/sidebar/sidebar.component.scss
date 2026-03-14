@@ -1,0 +1,120 @@
+.sidebar-container {
+  height: 100%;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.logo-section {
+  padding: 2rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.logo-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  .logo-emoji {
+    font-size: 36px;
+  }
+  
+  mat-icon {
+    color: white;
+    font-size: 36px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.nav-menu {
+  flex: 1;
+  padding: 1.5rem 0;
+  overflow-y: auto;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  color: #666;
+  text-decoration: none;
+  transition: all 0.3s;
+  cursor: pointer;
+  margin: 0.25rem 1rem;
+  border-radius: 12px;
+  
+  mat-icon {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    color: #4CAF50;
+  }
+  
+  span {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  
+  &:hover {
+    background: rgba(76, 175, 80, 0.1);
+    color: #4CAF50;
+  }
+  
+  &.active {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+    
+    mat-icon {
+      color: white;
+    }
+  }
+}
+
+.user-profile {
+  padding: 1.5rem;
+  background: #f8f9fa;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 12px;
+  margin: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  
+  &:hover {
+    background: #e9ecef;
+  }
+  
+  img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  .user-info {
+    h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #333;
+    }
+    
+    p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #666;
+    }
+  }
+}

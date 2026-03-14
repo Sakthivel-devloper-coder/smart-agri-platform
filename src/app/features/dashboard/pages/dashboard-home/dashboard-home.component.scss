@@ -1,0 +1,448 @@
+.modern-dashboard {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+// Hero Section
+.hero-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  padding: 4rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: center;
+  
+  .hero-content {
+    color: white;
+    
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin: 0 0 1rem 0;
+      line-height: 1.2;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.3rem;
+      margin: 0 0 2rem 0;
+      opacity: 0.9;
+    }
+    
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      
+      .cta-btn {
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        background: white;
+        color: #667eea;
+      }
+      
+      .secondary-btn {
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border: 2px solid white;
+        color: white;
+      }
+    }
+  }
+  
+  .hero-image {
+    img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+  }
+}
+
+// Stats Section
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  padding: 3rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  
+  .stat-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+    
+    &:hover {
+      transform: translateY(-10px);
+    }
+    
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      color: #667eea;
+      margin-bottom: 1rem;
+    }
+    
+    h3 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem 0;
+      color: #333;
+    }
+    
+    p {
+      margin: 0;
+      color: #666;
+      font-size: 1rem;
+    }
+  }
+}
+
+// Quick Access
+.quick-access {
+  padding: 3rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  
+  .section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 3rem 0;
+    color: white;
+  }
+  
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  
+  .access-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    
+    &:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      
+      .arrow {
+        transform: translateX(5px);
+      }
+    }
+    
+    .card-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      
+      mat-icon {
+        color: white;
+        font-size: 32px;
+        width: 32px;
+        height: 32px;
+      }
+    }
+    
+    h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem 0;
+      color: #333;
+    }
+    
+    p {
+      margin: 0 0 1rem 0;
+      color: #666;
+      line-height: 1.6;
+    }
+    
+    .arrow {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      color: #667eea;
+      transition: transform 0.3s;
+    }
+  }
+}
+
+// Dashboard Overview
+.dashboard-overview {
+  padding: 3rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  
+  .section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 3rem 0;
+    color: white;
+  }
+  
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  
+  .overview-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      
+      mat-icon {
+        color: #667eea;
+        font-size: 28px;
+        width: 28px;
+        height: 28px;
+      }
+      
+      h3 {
+        margin: 0;
+        font-size: 1.3rem;
+        font-weight: 600;
+      }
+    }
+    
+    .view-all {
+      display: block;
+      text-align: center;
+      color: #667eea;
+      margin-top: 1rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+  }
+  
+  .crops-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    
+    .crop-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 12px;
+      
+      .crop-icon {
+        font-size: 2rem;
+      }
+      
+      .crop-name {
+        flex: 1;
+        font-weight: 600;
+      }
+      
+      .crop-price {
+        font-weight: 700;
+        color: #4CAF50;
+      }
+    }
+  }
+  
+  .weather-info {
+    text-align: center;
+    
+    .temp {
+      font-size: 4rem;
+      font-weight: 700;
+      color: #667eea;
+    }
+    
+    .condition {
+      font-size: 1.2rem;
+      color: #666;
+      margin: 0 0 1.5rem 0;
+    }
+    
+    .weather-details {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      
+      span {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #666;
+      }
+    }
+  }
+  
+  .soil-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    
+    .metric {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 12px;
+      
+      .label {
+        font-weight: 500;
+        color: #666;
+      }
+      
+      .value {
+        font-weight: 700;
+        
+        &.high { color: #4CAF50; }
+        &.good { color: #4CAF50; }
+      }
+    }
+  }
+  
+  .trends-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    
+    .trend-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      
+      span:first-child {
+        font-size: 2rem;
+      }
+      
+      .trend-bar {
+        flex: 1;
+        height: 30px;
+        background: #f0f0f0;
+        border-radius: 15px;
+        overflow: hidden;
+        
+        .bar {
+          height: 100%;
+          border-radius: 15px;
+        }
+      }
+      
+      .price {
+        font-weight: 700;
+        color: #4CAF50;
+      }
+    }
+  }
+}
+
+// Features Section
+.features-section {
+  padding: 3rem 2rem 5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  
+  .section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 3rem 0;
+    color: white;
+  }
+  
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  
+  .feature-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 16px;
+    text-align: center;
+    transition: transform 0.3s;
+    
+    &:hover {
+      transform: translateY(-10px);
+    }
+    
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      
+      mat-icon {
+        color: white;
+        font-size: 40px;
+        width: 40px;
+        height: 40px;
+      }
+    }
+    
+    h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 0 0 1rem 0;
+    }
+    
+    p {
+      margin: 0;
+      color: #666;
+      line-height: 1.6;
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+  }
+  
+  .stats-section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-section,
+  .cards-grid,
+  .overview-grid,
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .hero-title {
+    font-size: 2.5rem !important;
+  }
+}

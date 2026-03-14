@@ -1,0 +1,291 @@
+<div class="marketplace-page">
+  <!-- Header -->
+  <div class="market-header">
+    <div class="header-top">
+      <div class="location">
+        <mat-icon>location_on</mat-icon>
+        <span>Home</span>
+        <mat-icon>expand_more</mat-icon>
+      </div>
+      <h2>Market</h2>
+      <div class="notification">
+        <mat-icon [matBadge]="3" matBadgeColor="warn">notifications</mat-icon>
+      </div>
+    </div>
+    
+    <div class="search-bar">
+      <mat-icon>search</mat-icon>
+      <input type="text" placeholder="Search" [(ngModel)]="searchQuery">
+      <button mat-icon-button>
+        <mat-icon>tune</mat-icon>
+      </button>
+    </div>
+    
+    <div class="tabs">
+      <button class="tab" [class.active]="activeTab === 'buyers'" (click)="activeTab = 'buyers'">BUYERS</button>
+      <button class="tab" [class.active]="activeTab === 'sellers'" (click)="activeTab = 'sellers'">SELLERS</button>
+      <button class="tab" [class.active]="activeTab === 'listing'" (click)="activeTab = 'listing'">MY LISTING</button>
+    </div>
+  </div>
+
+  <!-- Product List for Buyers -->
+  <div class="product-list" *ngIf="activeTab === 'buyers'">
+    <div class="buyer-card" *ngFor="let buyer of buyers">
+      <div class="buyer-info">
+        <img [src]="buyer.image" alt="Buyer">
+        <div class="buyer-details">
+          <h3>{{ buyer.name }}</h3>
+          <p>{{ buyer.location }}</p>
+          <div class="requirement">
+            <span class="label">Looking for:</span>
+            <span class="value">{{ buyer.product }}</span>
+          </div>
+          <div class="requirement">
+            <span class="label">Quantity:</span>
+            <span class="value">{{ buyer.quantity }} Quintal</span>
+          </div>
+          <div class="requirement">
+            <span class="label">Budget:</span>
+            <span class="value">₹{{ buyer.budget }} / Quintal</span>
+          </div>
+        </div>
+        <button mat-fab color="primary" class="call-btn">
+          <mat-icon>call</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product List for Sellers -->
+  <div class="product-list" *ngIf="activeTab === 'sellers'">
+    <div class="view-toggle">
+      <button class="toggle-btn" [class.active]="viewMode === 'buy'" (click)="viewMode = 'buy'">Buy Products</button>
+      <button class="toggle-btn" [class.active]="viewMode === 'sell'" (click)="viewMode = 'sell'">Sell Products</button>
+    </div>
+    
+    <div class="product-card" *ngFor="let product of products">
+      <div class="product-info">
+        <h3>{{ product.name }}</h3>
+        <div class="product-details">
+          <div class="detail-item">
+            <span class="label">Quantity</span>
+            <span class="value">{{ product.quantity }} Quintal</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Rate</span>
+            <span class="value">₹{{ product.price }} / Quintal</span>
+          </div>
+        </div>
+        <div class="seller-info">
+          <img [src]="product.sellerImage" alt="Seller">
+          <div>
+            <h4>{{ product.sellerName }}</h4>
+            <p>{{ product.location }}</p>
+          </div>
+          <button mat-icon-button class="more-btn">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <button mat-fab color="primary" class="call-btn">
+            <mat-icon>call</mat-icon>
+          </button>
+        </div>
+      </div>
+      <div class="product-image">
+        <img [src]="product.image" [alt]="product.name">
+        <button mat-raised-button class="add-btn" *ngIf="product.showAdd" (click)="addToCart(product)">
+          <mat-icon>add</mat-icon> ADD
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-sidebar" *ngIf="showCart">
+    <div class="cart-header">
+      <h3>Shopping Cart</h3>
+      <button mat-icon-button (click)="showCart = false">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    
+    <div class="cart-item" *ngFor="let item of cartItems">
+      <img [src]="item.image" [alt]="item.name">
+      <div class="item-info">
+        <h4>{{ item.name }}</h4>
+        <p>{{ item.description }}</p>
+        <span class="price">₹{{ item.price }}</span>
+      </div>
+    </div>
+    
+    <div class="delivery-section">
+      <h4>Delivery and Pickup</h4>
+      <div class="delivery-options">
+        <button class="option" [class.active]="deliveryMethod === 'shipping'" (click)="deliveryMethod = 'shipping'">
+          <mat-icon>local_shipping</mat-icon>
+          <span>Shipping</span>
+        </button>
+        <button class="option active" [class.active]="deliveryMethod === 'pickup'" (click)="deliveryMethod = 'pickup'">
+          <mat-icon>store</mat-icon>
+          <span>Store Pickup</span>
+        </button>
+        <button class="option" [class.active]="deliveryMethod === 'delivery'" (click)="deliveryMethod = 'delivery'">
+          <mat-icon>delivery_dining</mat-icon>
+          <span>Local Delivery</span>
+        </button>
+      </div>
+      
+      <div class="pickup-details">
+        <div class="detail-row">
+          <mat-icon>location_on</mat-icon>
+          <span>Pickup Localisation</span>
+          <button mat-button class="set-btn">Set Time</button>
+        </div>
+        <div class="time-picker">
+          <input type="number" value="06" min="0" max="23"> :
+          <input type="number" value="00" min="0" max="59">
+          <select>
+            <option>PM</option>
+            <option>AM</option>
+          </select>
+        </div>
+        <div class="time-picker">
+          <input type="number" value="06" min="0" max="23"> :
+          <input type="number" value="30" min="0" max="59">
+          <select>
+            <option>PM</option>
+            <option>AM</option>
+          </select>
+        </div>
+        <div class="time-picker">
+          <input type="number" value="07" min="0" max="23"> :
+          <input type="number" value="00" min="0" max="59">
+          <select>
+            <option>PM</option>
+            <option>AM</option>
+          </select>
+        </div>
+        
+        <div class="detail-row">
+          <mat-icon>calendar_today</mat-icon>
+          <span>Select Pickup Date</span>
+        </div>
+        
+        <div class="detail-row">
+          <mat-icon>schedule</mat-icon>
+          <span>Select Pickup Time</span>
+        </div>
+      </div>
+    </div>
+    
+    <button mat-raised-button color="primary" class="checkout-btn">Checkout</button>
+  </div>
+
+  <!-- Exclusive Discount Popup -->
+  <div class="discount-popup" *ngIf="showDiscount">
+    <h3>Exclusive Discount</h3>
+    <div class="discount-options">
+      <label>
+        <input type="radio" name="discount" value="1">
+        <div>
+          <span>Buy 1</span>
+          <span class="price">₹18.00</span>
+          <span class="label">Standard Price</span>
+        </div>
+      </label>
+      <label class="popular">
+        <input type="radio" name="discount" value="2" checked>
+        <div>
+          <span>Buy 2, get 10% off</span>
+          <span class="price">₹32.40</span>
+          <span class="old-price">₹40.00</span>
+          <span class="label">You saved: ₹7.60</span>
+          <span class="badge">Most Popular 🔥</span>
+        </div>
+      </label>
+      <label>
+        <input type="radio" name="discount" value="3">
+        <div>
+          <span>Buy 3, get 15% off</span>
+          <span class="price">₹45.90</span>
+          <span class="old-price">₹54.00</span>
+          <span class="badge">National 🔥</span>
+        </div>
+      </label>
+    </div>
+    <button mat-raised-button color="primary" class="add-cart-btn">Add to cart</button>
+  </div>
+
+  <!-- My Listings -->
+  <div class="product-list" *ngIf="activeTab === 'listing'">
+    <div class="listing-stats">
+      <div class="stat-card">
+        <h3>{{ myListings.length }}</h3>
+        <p>Active Listings</p>
+      </div>
+      <div class="stat-card">
+        <h3>{{ totalSold }}</h3>
+        <p>Total Sold</p>
+      </div>
+      <div class="stat-card">
+        <h3>₹{{ totalRevenue }}</h3>
+        <p>Total Revenue</p>
+      </div>
+    </div>
+    
+    <button mat-raised-button color="primary" class="add-listing-btn">
+      <mat-icon>add</mat-icon> Add New Listing
+    </button>
+    
+    <div class="product-card" *ngFor="let listing of myListings">
+      <div class="product-info">
+        <h3>{{ listing.name }}</h3>
+        <div class="product-details">
+          <div class="detail-item">
+            <span class="label">Quantity</span>
+            <span class="value">{{ listing.quantity }} Quintal</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Rate</span>
+            <span class="value">₹{{ listing.price }} / Quintal</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Status</span>
+            <span class="value" [class.active]="listing.status === 'Active'" [class.sold]="listing.status === 'Sold'">{{ listing.status }}</span>
+          </div>
+        </div>
+        <div class="listing-actions">
+          <button mat-button color="primary">Edit</button>
+          <button mat-button color="warn">Delete</button>
+          <button mat-button>View Details</button>
+        </div>
+      </div>
+      <div class="product-image">
+        <img [src]="listing.image" [alt]="listing.name">
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <button class="nav-item">
+      <mat-icon>home</mat-icon>
+      <span>Home</span>
+    </button>
+    <button class="nav-item active">
+      <mat-icon>store</mat-icon>
+      <span>Buy/Sell</span>
+    </button>
+    <button class="nav-item">
+      <mat-icon>attach_money</mat-icon>
+      <span>Get Loan</span>
+    </button>
+    <button class="nav-item">
+      <mat-icon>article</mat-icon>
+      <span>News</span>
+    </button>
+    <button class="nav-item">
+      <mat-icon>person</mat-icon>
+      <span>Account</span>
+    </button>
+  </div>
+</div>

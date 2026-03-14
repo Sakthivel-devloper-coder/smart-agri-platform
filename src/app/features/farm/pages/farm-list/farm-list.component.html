@@ -1,0 +1,151 @@
+<div class="field-management-page">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1>Field Management</h1>
+      <p>Manage your farms, fields, and agricultural operations efficiently</p>
+    </div>
+    <button mat-raised-button color="primary" class="add-btn" (click)="addFarm()">
+      <mat-icon>add</mat-icon>
+      Add New Farm
+    </button>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon" style="background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);">
+        <mat-icon>agriculture</mat-icon>
+      </div>
+      <div class="stat-info">
+        <h3>12</h3>
+        <p>Total Farms</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);">
+        <mat-icon>terrain</mat-icon>
+      </div>
+      <div class="stat-info">
+        <h3>450</h3>
+        <p>Total Hectares</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);">
+        <mat-icon>eco</mat-icon>
+      </div>
+      <div class="stat-info">
+        <h3>8</h3>
+        <p>Active Crops</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);">
+        <mat-icon>trending_up</mat-icon>
+      </div>
+      <div class="stat-info">
+        <h3>85%</h3>
+        <p>Productivity</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Farms Grid -->
+  <div class="farms-section">
+    <div class="section-header">
+      <h2>Your Farms</h2>
+      <div class="view-toggle">
+        <button mat-icon-button [class.active]="viewMode === 'grid'" (click)="viewMode = 'grid'">
+          <mat-icon>grid_view</mat-icon>
+        </button>
+        <button mat-icon-button [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">
+          <mat-icon>view_list</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Grid View -->
+    <div class="farms-grid" *ngIf="viewMode === 'grid'">
+      <div class="farm-card" *ngFor="let farm of farms">
+        <div class="farm-image">
+          <img [src]="farm.image" [alt]="farm.name">
+          <span class="status-badge" [class.active]="farm.status === 'Active'">{{ farm.status }}</span>
+        </div>
+        <div class="farm-content">
+          <h3>{{ farm.name }}</h3>
+          <p class="location">
+            <mat-icon>location_on</mat-icon>
+            {{ farm.location }}
+          </p>
+          <div class="farm-details">
+            <div class="detail-item">
+              <mat-icon>straighten</mat-icon>
+              <span>{{ farm.area }} hectares</span>
+            </div>
+            <div class="detail-item">
+              <mat-icon>eco</mat-icon>
+              <span>{{ farm.crops }} crops</span>
+            </div>
+          </div>
+          <div class="farm-actions">
+            <button mat-button color="primary" (click)="viewFarm(farm)">
+              <mat-icon>visibility</mat-icon>
+              View
+            </button>
+            <button mat-button (click)="editFarm(farm)">
+              <mat-icon>edit</mat-icon>
+              Edit
+            </button>
+            <button mat-icon-button [matMenuTriggerFor]="menu">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu">
+              <button mat-menu-item>
+                <mat-icon>delete</mat-icon>
+                <span>Delete</span>
+              </button>
+              <button mat-menu-item>
+                <mat-icon>share</mat-icon>
+                <span>Share</span>
+              </button>
+            </mat-menu>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- List View -->
+    <div class="farms-list" *ngIf="viewMode === 'list'">
+      <div class="list-item" *ngFor="let farm of farms">
+        <img [src]="farm.image" [alt]="farm.name">
+        <div class="item-info">
+          <h3>{{ farm.name }}</h3>
+          <p>{{ farm.location }}</p>
+        </div>
+        <div class="item-details">
+          <span>{{ farm.area }} ha</span>
+          <span>{{ farm.crops }} crops</span>
+        </div>
+        <span class="status-badge" [class.active]="farm.status === 'Active'">{{ farm.status }}</span>
+        <div class="item-actions">
+          <button mat-icon-button (click)="viewFarm(farm)">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          <button mat-icon-button (click)="editFarm(farm)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button [matMenuTriggerFor]="menu">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item>
+              <mat-icon>delete</mat-icon>
+              <span>Delete</span>
+            </button>
+          </mat-menu>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

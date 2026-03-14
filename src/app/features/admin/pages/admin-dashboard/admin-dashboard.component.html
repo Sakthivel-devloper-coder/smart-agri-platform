@@ -1,0 +1,47 @@
+<div class="admin-dashboard">
+  <h1 class="text-3xl font-bold text-gray-800 mb-6">Admin Dashboard</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+    <app-dashboard-card 
+      *ngFor="let stat of stats"
+      [title]="stat.title"
+      [value]="stat.value"
+      [icon]="stat.icon"
+      [trend]="stat.trend"
+      [trendValue]="stat.trendValue">
+    </app-dashboard-card>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <app-chart-widget 
+      title="Revenue Trend" 
+      chartType="line" 
+      [data]="chartData">
+    </app-chart-widget>
+
+    <mat-card data-aos="fade-up">
+      <mat-card-header>
+        <mat-card-title>Recent Activities</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-list>
+          <mat-list-item>
+            <mat-icon matListItemIcon class="text-green-500">person_add</mat-icon>
+            <div matListItemTitle>New farmer registered</div>
+            <div matListItemLine class="text-sm text-gray-500">2 hours ago</div>
+          </mat-list-item>
+          <mat-list-item>
+            <mat-icon matListItemIcon class="text-blue-500">shopping_cart</mat-icon>
+            <div matListItemTitle>Order #1234 completed</div>
+            <div matListItemLine class="text-sm text-gray-500">5 hours ago</div>
+          </mat-list-item>
+          <mat-list-item>
+            <mat-icon matListItemIcon class="text-red-500">bug_report</mat-icon>
+            <div matListItemTitle>Disease report submitted</div>
+            <div matListItemLine class="text-sm text-gray-500">1 day ago</div>
+          </mat-list-item>
+        </mat-list>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

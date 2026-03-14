@@ -1,0 +1,167 @@
+<div class="weather-dashboard">
+  <div class="dashboard-header">
+    <h1>Weather Monitoring Dashboard</h1>
+    <p>Real-time weather updates, forecasts, and agricultural insights for optimal farm management.</p>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- Weather Today -->
+    <div class="card weather-today">
+      <h3>Weather's Today</h3>
+      <div class="today-info">
+        <h4>Monday <span>(23th March 2023)</span></h4>
+        <div class="weather-main">
+          <mat-icon class="weather-icon">wb_sunny</mat-icon>
+          <div class="temp">12°C</div>
+        </div>
+        <p class="hours">12.43 hours <span>(8.19/19.30)</span></p>
+        <div class="weather-stats">
+          <div class="stat">
+            <mat-icon>water_drop</mat-icon>
+            <span>42%</span>
+          </div>
+          <div class="stat">
+            <mat-icon>air</mat-icon>
+            <span>9m/s</span>
+          </div>
+          <div class="stat">
+            <mat-icon>compress</mat-icon>
+            <span>923hPa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Current Tasks -->
+    <div class="card current-tasks">
+      <h3>Soil Moisture</h3>
+      <div class="moisture-info">
+        <div class="moisture-gauge">
+          <div class="gauge-value">65%</div>
+          <p>Optimal Range</p>
+        </div>
+        <div class="moisture-status">
+          <div class="status-item">
+            <span class="label">Field A</span>
+            <span class="value good">72%</span>
+          </div>
+          <div class="status-item">
+            <span class="label">Field B</span>
+            <span class="value warning">45%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Crops -->
+    <div class="card crops-card">
+      <h3>Rainfall Prediction</h3>
+      <div class="rainfall-chart">
+        <div class="rain-bars">
+          <div class="rain-bar" style="height: 40%"><span>Mon</span></div>
+          <div class="rain-bar" style="height: 60%"><span>Tue</span></div>
+          <div class="rain-bar" style="height: 30%"><span>Wed</span></div>
+          <div class="rain-bar" style="height: 80%"><span>Thu</span></div>
+          <div class="rain-bar" style="height: 20%"><span>Fri</span></div>
+        </div>
+        <p class="rain-total">Expected: 45mm this week</p>
+      </div>
+    </div>
+
+    <!-- Weather Forecast -->
+    <div class="card weather-forecast">
+      <h3>Weather Forecast</h3>
+      <div class="forecast-tabs">
+        <button class="tab active">24 hours</button>
+        <button class="tab">Weekly</button>
+      </div>
+      <div class="forecast-info">
+        <mat-icon class="weather-icon">cloud</mat-icon>
+        <div class="temp">17°C</div>
+        <p class="night-temp">3°C (Night)</p>
+        <div class="weather-stats">
+          <div class="stat">
+            <mat-icon>water_drop</mat-icon>
+            <span>60%</span>
+          </div>
+          <div class="stat">
+            <mat-icon>air</mat-icon>
+            <span>7m/s</span>
+          </div>
+          <div class="stat">
+            <mat-icon>compress</mat-icon>
+            <span>1007hPa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Harvest -->
+    <div class="card harvest-card">
+      <h3>Harvest</h3>
+      <div class="harvest-summary">
+        <div class="harvest-total">6.6<br><span>Tons/3 months</span></div>
+      </div>
+      <div class="harvest-list">
+        <div class="harvest-item">
+          <span class="crop-name">Wheat</span>
+          <div class="progress-bar">
+            <div class="progress" style="width: 40%"></div>
+          </div>
+          <span class="amount">4.1(t)</span>
+        </div>
+        <div class="harvest-item">
+          <span class="crop-name">Maize</span>
+          <div class="progress-bar">
+            <div class="progress" style="width: 20%"></div>
+          </div>
+          <span class="amount">2.1(t)</span>
+        </div>
+        <div class="harvest-item">
+          <span class="crop-name">Onions</span>
+          <div class="progress-bar">
+            <div class="progress" style="width: 5%"></div>
+          </div>
+          <span class="amount">2.4(t)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="card summary-card">
+      <h3>UV Index & Air Quality</h3>
+      <div class="summary-stats">
+        <div class="stat-box">
+          <p>UV Index</p>
+          <h4>7</h4>
+          <span class="badge high">High</span>
+        </div>
+        <div class="stat-box">
+          <p>Air Quality (AQI)</p>
+          <h4>42</h4>
+          <span class="badge good">Good</span>
+        </div>
+        <div class="stat-box">
+          <p>Visibility</p>
+          <h4>10km</h4>
+          <span class="badge good">Clear</span>
+        </div>
+      </div>
+      <div class="weather-alerts">
+        <h4>Weather Alerts</h4>
+        <div class="alert-item">
+          <mat-icon>warning</mat-icon>
+          <span>High temperature expected tomorrow (35°C)</span>
+        </div>
+        <div class="alert-item">
+          <mat-icon>info</mat-icon>
+          <span>Optimal conditions for irrigation in 2 days</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-footer">
+    <p>This graph/chart is linked to excel, and changes automatically based on data. Just left click on it and select "edit data".</p>
+  </div>
+</div>

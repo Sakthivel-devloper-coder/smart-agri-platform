@@ -1,0 +1,20 @@
+<mat-card class="h-full">
+  <mat-card-header>
+    <mat-icon mat-card-avatar class="text-red-500">notifications</mat-icon>
+    <mat-card-title>Notifications</mat-card-title>
+  </mat-card-header>
+  <mat-card-content class="mt-4">
+    <mat-list>
+      <mat-list-item *ngFor="let alert of alerts">
+        <mat-icon matListItemIcon [class]="'text-' + (alert.type === 'warning' ? 'yellow' : alert.type === 'error' ? 'red' : 'green') + '-500'">
+          {{ alert.icon }}
+        </mat-icon>
+        <div matListItemTitle>{{ alert.message }}</div>
+        <div matListItemLine class="text-sm text-gray-500">{{ alert.time }}</div>
+      </mat-list-item>
+    </mat-list>
+  </mat-card-content>
+  <mat-card-actions>
+    <button mat-button color="primary">View All</button>
+  </mat-card-actions>
+</mat-card>

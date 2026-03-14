@@ -1,0 +1,462 @@
+.disease-detection-page {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+// Home Screen
+.home-screen {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    color: white;
+  }
+  
+  .user-welcome {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    
+    .avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+    }
+    
+    .welcome-text {
+      color: #666;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+    
+    h2 {
+      margin: 0;
+      font-size: 1.3rem;
+    }
+  }
+  
+  .hero-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    height: 200px;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .hero-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: white;
+      
+      h3 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.1rem;
+      }
+      
+      p {
+        margin: 0;
+        font-size: 0.85rem;
+        opacity: 0.9;
+      }
+    }
+  }
+  
+  .ai-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    
+    mat-icon {
+      color: #4CAF50;
+    }
+  }
+  
+  .scan-button {
+    width: 100%;
+    padding: 1rem;
+    background: white;
+    border: 2px solid #4CAF50;
+    border-radius: 12px;
+    color: #4CAF50;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 2rem;
+    
+    &:hover {
+      background: #f1f8f4;
+    }
+  }
+  
+  .recent-section {
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      
+      h3 {
+        margin: 0;
+        font-size: 1.2rem;
+      }
+      
+      a {
+        color: #4CAF50;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+    }
+    
+    .diagnose-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .diagnose-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: white;
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      
+      img {
+        width: 50px;
+        height: 50px;
+        border-radius: 8px;
+        object-fit: cover;
+      }
+      
+      .diagnose-info {
+        flex: 1;
+        
+        h4 {
+          margin: 0 0 0.25rem 0;
+          font-size: 1rem;
+        }
+        
+        p {
+          margin: 0;
+          color: #666;
+          font-size: 0.85rem;
+        }
+      }
+      
+      .date {
+        color: #999;
+        font-size: 0.8rem;
+      }
+    }
+  }
+  
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    background: white;
+    padding: 1rem;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      background: none;
+      border: none;
+      color: #999;
+      cursor: pointer;
+      
+      &.active {
+        color: #4CAF50;
+        
+        span {
+          font-weight: 600;
+        }
+      }
+      
+      span {
+        font-size: 0.75rem;
+      }
+    }
+  }
+}
+
+// Camera Screen
+.camera-screen {
+  background: #e8f5e9;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  
+  .camera-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: white;
+    
+    h3 {
+      margin: 0;
+      flex: 1;
+      text-align: center;
+    }
+  }
+  
+  .camera-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+  }
+  
+  .camera-frame {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 3/4;
+    background: rgba(255,255,255,0.3);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  
+  .scan-area {
+    width: 80%;
+    height: 60%;
+    border: 3px solid white;
+    border-radius: 20px;
+  }
+  
+  .preview-image {
+    width: 100%;
+    max-width: 400px;
+    
+    img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+  }
+  
+  .progress-indicator {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    
+    p {
+      color: white;
+      font-weight: 600;
+      background: rgba(0,0,0,0.5);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+    }
+  }
+  
+  .camera-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    padding: 2rem;
+    
+    .control-btn {
+      background: rgba(255,255,255,0.3);
+    }
+    
+    .capture-btn {
+      width: 70px;
+      height: 70px;
+      background: #4CAF50;
+    }
+  }
+  
+  .cancel-btn {
+    width: 90%;
+    margin: 0 auto 2rem;
+    padding: 1rem;
+    background: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}
+
+// Result Screen
+.result-screen {
+  background: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 6rem;
+  
+  .result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background: white;
+    
+    h3 {
+      margin: 0;
+      flex: 1;
+      text-align: center;
+    }
+  }
+  
+  .result-card {
+    background: white;
+    margin: 1rem;
+    padding: 1.5rem;
+    border-radius: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  }
+  
+  .disease-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: #2d2d2d;
+    color: white;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    
+    img {
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+    }
+    
+    div {
+      flex: 1;
+      
+      h2 {
+        margin: 0 0 0.25rem 0;
+        font-size: 1.2rem;
+      }
+      
+      p {
+        margin: 0;
+        opacity: 0.7;
+        font-size: 0.85rem;
+      }
+    }
+    
+    .confidence {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+  }
+  
+  .disease-description,
+  .treatment-section,
+  .risk-section,
+  .note-section {
+    margin-bottom: 1.5rem;
+    
+    h4 {
+      margin: 0 0 0.75rem 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    
+    p {
+      color: #666;
+      line-height: 1.6;
+      margin: 0;
+    }
+    
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      
+      li {
+        margin-bottom: 0.75rem;
+        color: #666;
+        line-height: 1.5;
+      }
+    }
+  }
+  
+  .risk-section {
+    .risk-bar {
+      height: 8px;
+      background: #e0e0e0;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+      
+      .risk-level {
+        height: 100%;
+        background: linear-gradient(90deg, #4CAF50, #FFC107, #F44336);
+      }
+    }
+    
+    .risk-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #999;
+    }
+  }
+  
+  .note-section {
+    display: flex;
+    gap: 1rem;
+    background: #f0f8f0;
+    padding: 1rem;
+    border-radius: 12px;
+    
+    mat-icon {
+      color: #4CAF50;
+    }
+  }
+  
+  .result-actions {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background: white;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    
+    button {
+      flex: 1;
+      padding: 1rem;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+  }
+}

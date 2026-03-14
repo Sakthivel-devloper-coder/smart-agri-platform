@@ -1,0 +1,24 @@
+<mat-card class="h-full">
+  <mat-card-header>
+    <mat-icon mat-card-avatar class="text-yellow-500">wb_sunny</mat-icon>
+    <mat-card-title>Weather</mat-card-title>
+  </mat-card-header>
+  <mat-card-content class="mt-4">
+    <div class="text-center">
+      <div class="text-5xl font-bold text-gray-800">{{ weather.temperature }}°C</div>
+      <div class="text-xl text-gray-600 mt-2">{{ weather.condition }}</div>
+      <div class="grid grid-cols-2 gap-4 mt-6">
+        <div>
+          <mat-icon class="text-blue-500">water_drop</mat-icon>
+          <div class="text-sm text-gray-600">Humidity</div>
+          <div class="font-semibold">{{ weather.humidity }}%</div>
+        </div>
+        <div>
+          <mat-icon class="text-gray-500">air</mat-icon>
+          <div class="text-sm text-gray-600">Wind</div>
+          <div class="font-semibold">{{ weather.windSpeed }} km/h</div>
+        </div>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

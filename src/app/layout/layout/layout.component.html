@@ -1,0 +1,12 @@
+<mat-sidenav-container class="h-full">
+  <mat-sidenav #sidenav [mode]="sidenavMode" [opened]="sidenavOpened" class="sidebar-width">
+    <app-sidebar></app-sidebar>
+  </mat-sidenav>
+  
+  <mat-sidenav-content class="flex flex-col h-full">
+    <app-header (toggleSidenav)="sidenav.toggle()"></app-header>
+    <main class="flex-1 overflow-auto main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

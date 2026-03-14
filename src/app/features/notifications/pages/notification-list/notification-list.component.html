@@ -1,0 +1,58 @@
+<div class="notifications-page">
+  <div class="page-header">
+    <h1>Notifications</h1>
+    <p>Stay updated with important alerts and updates</p>
+  </div>
+
+  <div class="notifications-container">
+    <div class="notifications-sidebar">
+      <button class="filter-btn" [class.active]="filter === 'all'" (click)="filter = 'all'">
+        All <span class="count">{{ notifications.length }}</span>
+      </button>
+      <button class="filter-btn" [class.active]="filter === 'unread'" (click)="filter = 'unread'">
+        Unread <span class="count">3</span>
+      </button>
+      <button class="filter-btn" [class.active]="filter === 'weather'" (click)="filter = 'weather'">
+        Weather
+      </button>
+      <button class="filter-btn" [class.active]="filter === 'alerts'" (click)="filter = 'alerts'">
+        Alerts
+      </button>
+      <button class="filter-btn" [class.active]="filter === 'orders'" (click)="filter = 'orders'">
+        Orders
+      </button>
+    </div>
+
+    <div class="notifications-content">
+      <div class="content-header">
+        <h2>{{ getFilterTitle() }}</h2>
+        <button mat-button (click)="markAllRead()">Mark all as read</button>
+      </div>
+
+      <div class="notifications-list">
+        <div class="notification-item" 
+             *ngFor="let notification of filteredNotifications" 
+             [class.unread]="!notification.read"
+             (click)="markAsRead(notification)">
+          <div class="notification-icon" [ngClass]="notification.type">
+            <mat-icon>{{ getIcon(notification.type) }}</mat-icon>
+          </div>
+          <div class="notification-content">
+            <h3>{{ notification.title }}</h3>
+            <p>{{ notification.message }}</p>
+            <span class="time">{{ notification.time }}</span>
+          </div>
+          <button mat-icon-button class="delete-btn" (click)="deleteNotification(notification); $event.stopPropagation()">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="filteredNotifications.length === 0">
+        <mat-icon>notifications_none</mat-icon>
+        <h3>No notifications</h3>
+        <p>You're all caught up!</p>
+      </div>
+    </div>
+  </div>
+</div>

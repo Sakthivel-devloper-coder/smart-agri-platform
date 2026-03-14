@@ -1,0 +1,18 @@
+<div class="image-upload-container" data-aos="fade-up">
+  <input type="file" #fileInput (change)="onFileSelect($event)" accept="image/*" class="hidden">
+  
+  <div *ngIf="!previewUrl" 
+       class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-green-500 transition-colors"
+       (click)="fileInput.click()">
+    <mat-icon class="text-6xl text-gray-400">cloud_upload</mat-icon>
+    <p class="mt-4 text-gray-600">Click to upload or drag and drop</p>
+    <p class="text-sm text-gray-500">PNG, JPG up to 10MB</p>
+  </div>
+
+  <div *ngIf="previewUrl" class="relative animate__animated animate__fadeIn">
+    <img [src]="previewUrl" alt="Preview" class="w-full h-64 object-cover rounded-lg">
+    <button mat-mini-fab color="warn" class="absolute top-2 right-2" (click)="previewUrl = null; selectedFile = null">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+</div>

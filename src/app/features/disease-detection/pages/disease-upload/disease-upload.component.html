@@ -1,0 +1,171 @@
+<div class="disease-detection-page">
+  <!-- Home Screen -->
+  <div class="home-screen" *ngIf="currentView === 'home'">
+    <div class="header">
+      <div class="user-welcome">
+        <img src="https://i.pravatar.cc/150?img=8" alt="User" class="avatar">
+        <div>
+          <p class="welcome-text">Welcome Back! 👋</p>
+          <h2>Maria</h2>
+        </div>
+      </div>
+      <button mat-icon-button>
+        <mat-icon>notifications_none</mat-icon>
+      </button>
+    </div>
+
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800" alt="Farm">
+      <div class="hero-content">
+        <h3>Learn how planta helps 10,000+ farmers</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit</p>
+      </div>
+    </div>
+
+    <div class="ai-card">
+      <mat-icon>psychology</mat-icon>
+      <span>Know plant disease with planta AI</span>
+    </div>
+
+    <button class="scan-button" (click)="openCamera()">
+      Scan Now
+    </button>
+
+    <div class="recent-section">
+      <div class="section-header">
+        <h3>Recent Diagnose</h3>
+        <a>See all</a>
+      </div>
+      <div class="diagnose-list">
+        <div class="diagnose-item" *ngFor="let item of recentDiagnoses">
+          <img [src]="item.image" alt="Plant">
+          <div class="diagnose-info">
+            <h4>{{ item.disease }}</h4>
+            <p>{{ item.plant }}</p>
+          </div>
+          <span class="date">{{ item.date }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <button class="nav-item active">
+        <mat-icon>home</mat-icon>
+        <span>Home</span>
+      </button>
+      <button class="nav-item">
+        <mat-icon>article</mat-icon>
+      </button>
+      <button class="nav-item">
+        <mat-icon>person</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Camera/Recognition Screen -->
+  <div class="camera-screen" *ngIf="currentView === 'camera'">
+    <div class="camera-header">
+      <button mat-icon-button (click)="currentView = 'home'">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h3>Recognition</h3>
+    </div>
+
+    <div class="camera-container">
+      <div class="camera-frame" *ngIf="!selectedImage">
+        <div class="scan-area"></div>
+        <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" hidden>
+      </div>
+      
+      <div class="preview-image" *ngIf="selectedImage">
+        <img [src]="selectedImage" alt="Selected plant">
+      </div>
+
+      <div class="progress-indicator" *ngIf="analyzing">
+        <mat-spinner [value]="analysisProgress"></mat-spinner>
+        <p>{{ analysisProgress }}% Analyze</p>
+      </div>
+    </div>
+
+    <div class="camera-controls">
+      <button mat-icon-button class="control-btn">
+        <mat-icon>photo_library</mat-icon>
+      </button>
+      <button mat-fab color="primary" class="capture-btn" (click)="fileInput.nativeElement.click()" *ngIf="!selectedImage">
+        <mat-icon>camera</mat-icon>
+      </button>
+      <button mat-fab color="primary" class="capture-btn" (click)="analyzeImage()" *ngIf="selectedImage && !analyzing">
+        <mat-icon>check</mat-icon>
+      </button>
+      <button mat-icon-button class="control-btn">
+        <mat-icon>photo_camera</mat-icon>
+      </button>
+    </div>
+
+    <button class="cancel-btn" (click)="currentView = 'home'" *ngIf="!analyzing">
+      Cancel
+    </button>
+  </div>
+
+  <!-- Result Screen -->
+  <div class="result-screen" *ngIf="currentView === 'result'">
+    <div class="result-header">
+      <button mat-icon-button (click)="currentView = 'home'">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h3>Result</h3>
+      <button mat-icon-button>
+        <mat-icon>more_vert</mat-icon>
+      </button>
+    </div>
+
+    <div class="result-card">
+      <div class="disease-header">
+        <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=100" alt="Plant">
+        <div>
+          <h2>{{ detectionResult?.disease }}</h2>
+          <p>{{ detectionResult?.scientificName }}</p>
+        </div>
+        <span class="confidence">{{ detectionResult?.confidence }}%</span>
+      </div>
+
+      <div class="disease-description">
+        <h4>{{ detectionResult?.disease }} on Spinach</h4>
+        <p>{{ detectionResult?.description }}</p>
+      </div>
+
+      <div class="treatment-section">
+        <h4>Treatment and Prevention</h4>
+        <ul>
+          <li *ngFor="let treatment of detectionResult?.treatments">
+            <strong>{{ treatment.title }}:</strong> {{ treatment.description }}
+          </li>
+        </ul>
+      </div>
+
+      <div class="risk-section">
+        <h4>Risk the prediction</h4>
+        <div class="risk-bar">
+          <div class="risk-level" [style.width.%]="detectionResult?.riskLevel"></div>
+        </div>
+        <div class="risk-labels">
+          <span>Low</span>
+          <span>High</span>
+        </div>
+      </div>
+
+      <div class="note-section">
+        <mat-icon>info</mat-icon>
+        <div>
+          <h4>Note</h4>
+          <p>{{ detectionResult?.note }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button mat-stroked-button (click)="regenerate()">Re-generate</button>
+      <button mat-raised-button color="primary">Share</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,438 @@
+.weather-dashboard {
+  padding: 2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+.dashboard-header {
+  margin-bottom: 2rem;
+  max-width: 1400px;
+  margin: 0 auto 2rem;
+  
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+    color: white;
+  }
+  
+  p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 1rem 0;
+    color: #2c3e50;
+    
+    span {
+      font-weight: 400;
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// Weather Today
+.weather-today {
+  .today-info {
+    h4 {
+      font-size: 1rem;
+      margin: 0 0 1rem 0;
+      
+      span {
+        font-weight: 400;
+        color: #7f8c8d;
+      }
+    }
+    
+    .weather-main {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+      
+      .weather-icon {
+        font-size: 48px;
+        width: 48px;
+        height: 48px;
+        color: #f39c12;
+      }
+      
+      .temp {
+        font-size: 2.5rem;
+        font-weight: 700;
+      }
+    }
+    
+    .hours {
+      margin: 0 0 1rem 0;
+      font-size: 0.9rem;
+      
+      span {
+        color: #7f8c8d;
+      }
+    }
+    
+    .weather-stats {
+      display: flex;
+      gap: 2rem;
+      
+      .stat {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        
+        mat-icon {
+          font-size: 20px;
+          width: 20px;
+          height: 20px;
+          color: #3498db;
+        }
+      }
+    }
+  }
+}
+
+// Soil Moisture (replacing Current Tasks)
+.current-tasks {
+  .moisture-info {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+  
+  .moisture-gauge {
+    text-align: center;
+    
+    .gauge-value {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #3498db;
+    }
+    
+    p {
+      margin: 0.5rem 0 0 0;
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+  }
+  
+  .moisture-status {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    
+    .status-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem;
+      background: #f8f9fa;
+      border-radius: 8px;
+      
+      .label {
+        font-weight: 500;
+      }
+      
+      .value {
+        font-weight: 700;
+        
+        &.good {
+          color: #27ae60;
+        }
+        
+        &.warning {
+          color: #f39c12;
+        }
+      }
+    }
+  }
+}
+
+// Rainfall Prediction (replacing Crops)
+.crops-card {
+  .rainfall-chart {
+    .rain-bars {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-end;
+      height: 120px;
+      margin-bottom: 1rem;
+      
+      .rain-bar {
+        flex: 1;
+        background: #3498db;
+        border-radius: 8px 8px 0 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 0.5rem;
+        
+        span {
+          color: white;
+          font-size: 0.8rem;
+          font-weight: 600;
+        }
+      }
+    }
+    
+    .rain-total {
+      text-align: center;
+      margin: 0;
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// Weather Forecast
+.weather-forecast {
+  .forecast-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    
+    .tab {
+      padding: 0.5rem 1rem;
+      border: none;
+      background: #ecf0f1;
+      border-radius: 6px;
+      cursor: pointer;
+      
+      &.active {
+        background: #27ae60;
+        color: white;
+      }
+    }
+  }
+  
+  .forecast-info {
+    .weather-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      color: #95a5a6;
+      margin-bottom: 0.5rem;
+    }
+    
+    .temp {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    
+    .night-temp {
+      margin: 0 0 1rem 0;
+      color: #7f8c8d;
+    }
+    
+    .weather-stats {
+      display: flex;
+      gap: 2rem;
+      
+      .stat {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        
+        mat-icon {
+          font-size: 20px;
+          width: 20px;
+          height: 20px;
+          color: #3498db;
+        }
+      }
+    }
+  }
+}
+
+// Harvest Card
+.harvest-card {
+  .harvest-summary {
+    margin-bottom: 1.5rem;
+    
+    .harvest-total {
+      font-size: 2rem;
+      font-weight: 700;
+      
+      span {
+        font-size: 0.9rem;
+        font-weight: 400;
+        color: #7f8c8d;
+      }
+    }
+  }
+  
+  .harvest-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .harvest-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    
+    .crop-name {
+      min-width: 60px;
+      font-size: 0.9rem;
+    }
+    
+    .progress-bar {
+      flex: 1;
+      height: 20px;
+      background: #ecf0f1;
+      border-radius: 10px;
+      overflow: hidden;
+      
+      .progress {
+        height: 100%;
+        background: linear-gradient(90deg, #27ae60, #2ecc71);
+      }
+    }
+    
+    .amount {
+      min-width: 50px;
+      text-align: right;
+      font-size: 0.9rem;
+      color: #7f8c8d;
+    }
+  }
+}
+
+// UV Index & Air Quality (replacing Summary)
+.summary-card {
+  grid-column: span 3;
+  
+  .summary-stats {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    
+    .stat-box {
+      flex: 1;
+      background: #ecf0f1;
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+      
+      p {
+        margin: 0 0 0.5rem 0;
+        font-size: 0.9rem;
+        color: #7f8c8d;
+      }
+      
+      h4 {
+        margin: 0 0 0.5rem 0;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2c3e50;
+      }
+      
+      .badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        
+        &.high {
+          background: #e74c3c;
+          color: white;
+        }
+        
+        &.good {
+          background: #27ae60;
+          color: white;
+        }
+      }
+    }
+  }
+  
+  .weather-alerts {
+    h4 {
+      margin: 0 0 1rem 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    
+    .alert-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: #fff3cd;
+      border-left: 4px solid #f39c12;
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      
+      mat-icon {
+        color: #f39c12;
+      }
+      
+      span {
+        flex: 1;
+        font-size: 0.9rem;
+      }
+      
+      &:last-child {
+        background: #d1ecf1;
+        border-left-color: #3498db;
+        
+        mat-icon {
+          color: #3498db;
+        }
+      }
+    }
+  }
+}
+
+.dashboard-footer {
+  text-align: center;
+  padding: 1rem;
+  
+  p {
+    margin: 0;
+    color: #7f8c8d;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 1200px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .summary-card {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .summary-card {
+    grid-column: span 1;
+  }
+}

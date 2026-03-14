@@ -1,0 +1,17 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$smart-agri-primary: mat.define-palette(mat.$green-palette);
+$smart-agri-accent: mat.define-palette(mat.$light-green-palette, A200, A100, A400);
+$smart-agri-warn: mat.define-palette(mat.$red-palette);
+
+$smart-agri-theme: mat.define-light-theme((
+  color: (
+    primary: $smart-agri-primary,
+    accent: $smart-agri-accent,
+    warn: $smart-agri-warn,
+  )
+));
+
+@include mat.all-component-themes($smart-agri-theme);

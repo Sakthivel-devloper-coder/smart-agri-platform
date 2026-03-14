@@ -1,0 +1,17 @@
+<div class="analytics">
+  <h1 class="text-3xl font-bold text-gray-800 mb-6">Analytics</h1>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <app-chart-widget 
+      title="Crop Distribution" 
+      chartType="pie" 
+      [data]="cropData">
+    </app-chart-widget>
+
+    <app-chart-widget 
+      title="Monthly Revenue" 
+      chartType="bar" 
+      [data]="revenueData">
+    </app-chart-widget>
+  </div>
+</div>

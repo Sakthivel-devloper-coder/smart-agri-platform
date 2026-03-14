@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.sidebar-width {
+  width: 280px;
+}
+
+.main-content {
+  background: #000;
+}
+
+::ng-deep .mat-drawer-inner-container {
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+::ng-deep .mat-drawer-inner-container::-webkit-scrollbar {
+  display: none;
+}

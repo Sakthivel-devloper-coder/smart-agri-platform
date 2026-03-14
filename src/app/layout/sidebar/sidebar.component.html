@@ -1,0 +1,41 @@
+<div class="sidebar-container">
+  <div class="logo-section">
+    <div class="logo-icon">
+      <span class="logo-emoji">🌾</span>
+    </div>
+  </div>
+  
+  <nav class="nav-menu">
+    <a *ngFor="let item of menuItems" 
+       [routerLink]="item.route" 
+       routerLinkActive="active"
+       class="nav-item">
+      <mat-icon>{{ item.icon }}</mat-icon>
+      <span>{{ item.label }}</span>
+    </a>
+  </nav>
+  
+  <div class="user-profile" [matMenuTriggerFor]="userMenu">
+    <img src="https://i.pravatar.cc/150?img=12" alt="User">
+    <div class="user-info">
+      <h3>Michael</h3>
+      <p>Farmer</p>
+    </div>
+  </div>
+</div>
+
+<mat-menu #userMenu="matMenu" class="user-menu">
+  <button mat-menu-item>
+    <mat-icon>person</mat-icon>
+    <span>Profile Details</span>
+  </button>
+  <button mat-menu-item>
+    <mat-icon>settings</mat-icon>
+    <span>Settings</span>
+  </button>
+  <mat-divider></mat-divider>
+  <button mat-menu-item>
+    <mat-icon>logout</mat-icon>
+    <span>Logout</span>
+  </button>
+</mat-menu>
